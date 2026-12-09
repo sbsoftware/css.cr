@@ -593,6 +593,13 @@ module CSS
       property("anchor-name", CSS::AnchorName.new(value).to_css_value, important: important)
     end
 
+    prop anchor_scope, String | CSS::AnchorName | CSS::Enums::None | CSS::Enums::AnchorScope, transform_string: CSS::AnchorName
+
+    def self._anchor_scope(value : Symbol, *, important = false)
+      # Keyword symbols must remain distinct from dashed anchor names.
+      property("anchor-scope", value.in?(:none, :all, :inherit, :initial, :revert, :revert_layer, :unset) ? value.to_s.gsub('_', '-') : CSS::AnchorName.new(value).to_css_value, important: important)
+    end
+
     prop align_content, CSS::Enums::AlignContent | CSS::Enums::AlignContentPositional | CSS::Enums::AlignmentBaseline
     prop2 align_content, CSS::Enums::Safety, CSS::Enums::AlignContentPositional
     prop2 align_content, CSS::Enums::FirstLast, CSS::Enums::AlignmentBaseline
@@ -1484,7 +1491,8 @@ module CSS
         {{ raise "position_try_fallbacks requires at least one value" }}
       {% end %}
 
-      _position_try_fallbacks({% for value, i in values %}{{value}}{% if i < values.size - 1 %}, {% else %}, important: {{important}}{% end %}{% end %})
+      # Convert non-keyword symbol literals to names before enum coercion.
+      _position_try_fallbacks({% for value, i in values %}{% if value.is_a?(SymbolLiteral) && !%w(none flip_block flip_inline flip_start flip_block_flip_inline flip_inline_flip_block flip_start_flip_block flip_block_flip_start flip_start_flip_inline flip_inline_flip_start).includes?(value.id.stringify) %}CSS::AnchorName.new({{value}}){% else %}{{value}}{% end %}{% if i < values.size - 1 %}, {% else %}, important: {{important}}{% end %}{% end %})
     end
 
     def self._position_try_fallbacks(*values : CSS::AnchorName | CSS::Enums::PositionTryFallback | CSS::Enums::None, important = false)

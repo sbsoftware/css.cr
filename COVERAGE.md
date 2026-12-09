@@ -302,6 +302,7 @@ These properties are currently not practically usable and need implementation wi
 | --- |
 | -webkit-tap-highlight-color |
 | anchor-name |
+| anchor-scope |
 | position-anchor |
 | position-area |
 | position-try-order |
@@ -317,6 +318,7 @@ These properties are currently not practically usable and need implementation wi
 | AlignItems | used | align-items, align-self |
 | AlignItemsPositional | used | align-items, align-self |
 | AlignmentBaseline | used | align-content, align-items, align-self, justify-items, justify-self |
+| AnchorScope | used | anchor-scope |
 | AnchorSide | unused | - |
 | AnimationDirection | unused | - |
 | AnimationFillMode | unused | - |
@@ -381,7 +383,7 @@ These properties are currently not practically usable and need implementation wi
 | Masonry | used | grid-template-columns, grid-template-rows |
 | Math | used | font-size |
 | NamedColor | unused | - |
-| None | used | anchor-name, box-shadow, container-name, font-optical-sizing, font-size-adjust, font-synthesis, font-synthesis-small-caps, font-synthesis-style, font-synthesis-weight, grid-template, grid-template-columns, grid-template-rows, list-style-image, max-block-size, max-height, max-inline-size, max-width, position-area, text-decoration, text-decoration-line, text-shadow, text-transform |
+| None | used | anchor-name, anchor-scope, box-shadow, container-name, font-optical-sizing, font-size-adjust, font-synthesis, font-synthesis-small-caps, font-synthesis-style, font-synthesis-weight, grid-template, grid-template-columns, grid-template-rows, list-style-image, max-block-size, max-height, max-inline-size, max-width, position-area, text-decoration, text-decoration-line, text-shadow, text-transform |
 | ObjectFit | used | object-fit |
 | Oblique | used | font-style |
 | OutlineStyle | used | outline, outline-style |
